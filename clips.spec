@@ -1,7 +1,7 @@
 Summary:	Clips language for expert systems
 Name:		clips
 Version:	6.21
-Release:	15
+Release:	16
 License:	BSD
 Group:		Development/Other
 Url:		https://www.ghg.net/clips/download/source/
@@ -52,11 +52,11 @@ X interface to Clips.
 %setup -q -a 1 -c
 mv x-prjct/makefile/makefile.x clipssrc
 mv x-prjct/xinterface/* clipssrc
-%patch0 -p0 -b .setup
-%patch1 -p1 -b .lib64
-%patch3 -p1 -b .gcc4
+%patch 0 -p0 -b .setup
+%patch 1 -p1 -b .lib64
+%patch 3 -p1 -b .gcc4
 bzcat %{SOURCE2} > clipssrc/makefile
-%patch4 -p0 -b .link
+%patch 4 -p0 -b .link
 #(peroyvind) invalid flag for C, drop it to avoid lots of warning
 perl -pi -e "s#-Woverloaded-virtual ##g" clipssrc/makefile
 perl -pi -e "s#gcc #gcc %{optflags} %{ldflags} #g" clipssrc/makefile*
